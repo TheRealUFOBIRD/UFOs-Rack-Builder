@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Rackbuilder</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell" aria-label="Rackbuilder">
+      <header class="app-header">
+        <div class="app-header__brand">
+          <span class="app-icon" aria-hidden="true"></span>
+          <div>
+            <strong>Rackbuilder</strong>
+            <span>19-Zoll Rack Layout Tool</span>
+          </div>
+        </div>
+      </header>
+
+      <section class="toolbar" aria-label="Werkzeugleiste">
+        <label class="field">
+          <span>Rackgröße</span>
+          <select id="rackSize"></select>
+        </label>
+
+        <div class="segmented" role="tablist" aria-label="Ansicht">
+          <button class="segment is-active" id="frontView" type="button" role="tab" aria-selected="true">Front</button>
+          <button class="segment" id="rearView" type="button" role="tab" aria-selected="false">Rückseite</button>
+        </div>
+
+        <div class="zoom-controls" aria-label="Zoom">
+          <button class="icon-button" id="zoomOutBtn" type="button" title="Verkleinern" aria-label="Verkleinern">
+            <span class="icon icon-minus"></span>
+          </button>
+          <button class="zoom-level" id="zoomResetBtn" type="button" title="Zoom zurücksetzen">100%</button>
+          <button class="icon-button" id="zoomInBtn" type="button" title="Vergrößern" aria-label="Vergrößern">
+            <span class="icon icon-plus"></span>
+          </button>
+        </div>
+
+        <button class="tool-button sim-toggle" id="simulationBtn" type="button">Rack starten</button>
+
+        <div class="toolbar__spacer"></div>
+
+        <button class="icon-button" id="undoBtn" type="button" title="Rückgängig" aria-label="Rückgängig">
+          <span class="icon icon-undo"></span>
+        </button>
+        <button class="icon-button" id="clearBtn" type="button" title="Rack leeren" aria-label="Rack leeren">
+          <span class="icon icon-trash"></span>
+        </button>
+      </section>
+
+      <div class="workspace">
+        <aside class="panel inventory-panel" aria-label="Inventar">
+          <div class="panel-header">
+            <h1>Inventar</h1>
+            <div class="panel-actions">
+              <span id="partCount">0 Teile</span>
+              <button class="panel-header-button" id="collapseInventoryBtn" type="button" title="Alles zusammenklappen" aria-label="Alles zusammenklappen">^</button>
+            </div>
+          </div>
+          <div class="panel-scroll inventory-content">
+            <div class="inventory-list" id="inventory"></div>
+          </div>
+        </aside>
+
+        <section class="rack-area" aria-label="Rack-Planung">
+          <div class="rack-meta">
+            <div>
+              <h2 id="rackName">42U Serverschrank</h2>
+              <p id="rackDescription">Standard-Rechenzentrumsrack</p>
+            </div>
+            <div class="rack-stats" aria-label="Rack-Auslastung">
+              <span><b id="usedUnits">0U</b> belegt</span>
+              <span><b id="freeUnits">42U</b> frei</span>
+            </div>
+          </div>
+
+          <div class="rack-stage">
+            <div class="floating-cable-panel" aria-label="Verkabelung">
+              <button class="tool-button cable-mode-button" id="cableModeBtn" type="button" title="Verkabelung" aria-label="Verkabelung">
+                Verkabeln
+              </button>
+              <div class="cable-controls" id="cableControls">
+                <div class="cable-controls__top">
+                  <select id="cableType" aria-label="Kabeltyp">
+                    <option value="ethernet">Ethernet</option>
+                    <option value="fiber">Glasfaser</option>
+                    <option value="power">Strom</option>
+                  </select>
+                  <button class="tool-button" id="clearCablesBtn" type="button">Leeren</button>
+                </div>
+                <p class="cable-message" id="cableMessage"></p>
+                <div class="cable-list" id="cableList"></div>
+              </div>
+            </div>
+            <div class="rack-zoom-layer" id="rackZoomLayer">
+              <div class="rack-frame" id="rackFrame">
+                <svg class="cable-layer" id="cableLayer" aria-hidden="true"></svg>
+                <div class="rack-rail rack-rail--left"></div>
+                <div class="rack-grid" id="rackGrid" aria-label="Rack Höheneinheiten"></div>
+                <div class="rack-rail rack-rail--right"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <aside class="panel simulation-panel" aria-label="Live-Simulation">
+          <div class="panel-header">
+            <h1>Simulation</h1>
+            <span id="simulationStatusLabel">Bereit</span>
+          </div>
+          <div class="panel-scroll simulation-live" id="simulationContent"></div>
+        </aside>
+
+        <aside class="panel rack-info-panel" aria-label="Rack-Info">
+          <div class="panel-header">
+            <h1>Rack-Info</h1>
+            <span>Live</span>
+          </div>
+          <div class="panel-scroll rack-info" id="rackInfoContent"></div>
+        </aside>
+
+        <aside class="panel detail-panel" aria-label="Details">
+          <div class="panel-header">
+            <h1>Auswahl</h1>
+            <span id="viewLabel">Front</span>
+          </div>
+          <div class="details" id="details">
+            <div class="empty-state">Kein Bauteil ausgewählt.</div>
+          </div>
+          <div class="loadout">
+            <div class="loadout__head">
+              <span>Bestückung</span>
+              <span id="fillPercent">0%</span>
+            </div>
+            <div class="meter" aria-hidden="true"><span id="fillMeter"></span></div>
+          </div>
+        </aside>
+      </div>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
